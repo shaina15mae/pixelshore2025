@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recreation</title>
+
+    <!-- Bootstrap CSS -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@4.2.1/dist/css/bootstrap.min.css"
+      integrity="sha384-GJzZqFGwb1QTTN6wy59ffF1BuGJpLSa9DkKMp0DgiMDm4iYMj70gZWKYbI706tWS"
+      crossorigin="anonymous"
+    />
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+    <link rel="stylesheet" href="recre.css">
+</head>
+<body>
+    <!-- Top Bar -->
+      <div class="top-bar d-flex justify-content-end align-items-center px-4 py-1">
+        <a href="login.html" class="d-flex align-items-center text-white text-decoration-none">
+          <i class="fas fa-user mr-2"></i>
+          <span>Login</span>
+        </a>
+      </div>
+
+    <!-- Navbar -->
+      <nav class="navbar navbar-expand-md navbar-dark p-2">
+        <!-- Logo -->
+        <a class="navbar-brand" href="pixelShore.html">
+          <img src="Logo.png" alt="Pixel Shore" class="logo-img" />
+        </a>
+
+        <!-- Toggler (hamburger) for mobile -->
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-toggle="collapse"
+          data-target="#main-navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="main-navigation">
+          <ul class="navbar-nav text-left">
+            <li class="nav-item dropdown mx-2">
+              <a
+                class="nav-link custom-caret"
+                href="#"
+                id="navbarDropdown"
+                role="button"
+                data-toggle="dropdown"
+                aria-haspopup="true"
+                aria-expanded="false"
+              >
+              <span class="underline-target">Space and Recreations</span> 
+                <span class="dropdown-arrow">▾</span>
+              </a>
+              <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                <a class="dropdown-item" href="rooms.html">Accommodations</a>
+                <a class="dropdown-item" href="recre.html">Recreations</a>
+              </div>
+            </li>
+
+            <li class="nav-item dropdown mx-2">
+              <a
+                class="nav-link custom-caret"
+                href="#"
+                id="navbarDropdown"
+                role="button"
+                data-toggle="dropdown"
+                aria-haspopup="true"
+                aria-expanded="false"
+              >
+                <span class="underline-target">Dine<span>
+                <span class="dropdown-arrow">▾</span>
+              </a>
+              <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                <a class="dropdown-item" href="restau.html">Familya Restaurant</a>
+                <a class="dropdown-item" href="sportsbar.html">Dianna Sports Bar</a>
+                <a class="dropdown-item" href="cafe.html">Cafe Nievas</a>
+              </div>
+            </li>
+      
+            <li class="nav-item my-2 mx-4">
+              <a class="nav-link" href="celeb.html"><span class="underline-target">Celebrate</span></a>
+            </li>
+            <li class="nav-item my-2 mx-4">
+              <a class="nav-link" href="#faqs"><span class="underline-target">FAQs</span></a>
+            </li>
+          </ul>
+
+          <!-- Book Now Button -->
+          <div class="text-center mt-3 mt-md-0">
+              <button
+                  type="button"
+                  class="btn btn-primary"
+                  data-toggle="modal"
+                  data-target=".bd-example-modal-xl"
+              >
+                  Book Now!
+              </button>
+          </div>
+      </nav>
+        </ul>
+      </div>
+    </nav>
+
+<!-- Modal Display -->
+    <div
+      class="modal fade bd-example-modal-xl"
+      tabindex="-1"
+      role="dialog"
+      aria-labelledby="myExtraLargeModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="myExtraLargeModalLabel">Pixel Shore Reservation</h5>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+
+          <div class="modal-body">
+            <!-- Booking Form -->
+            <div class="bg-light p-3 rounded shadow mb-4">
+              <div class="form-row align-items-end text-center">
+
+                <!-- Check-in -->
+                <div class="col-12 col-md-2 mb-3 text-left">
+                  <label for="checkIn">Check-in</label>
+                  <input type="date" class="form-control" id="checkIn" name="checkIn" required>
+                </div>
+
+                <!-- Check-out -->
+                <div class="col-12 col-md-2 mb-3 text-left">
+                  <label for="checkOut">Check-out</label>
+                  <input type="date" class="form-control" id="checkOut" name="checkOut" required>
+                </div>
+
+                <!-- Guests -->
+                <div class="col-12 col-md-2 mb-3 text-left">
+                  <label for="guests">Guests</label>
+                  <input type="number" id="guests" class="form-control" placeholder="1" min="1" max="20">
+                </div>
+
+                <!-- Promo Code -->
+                <div class="col-12 col-md-3 mb-3 text-left">
+                  <label for="promoCode">Promo Code</label>
+                  <input type="text" id="promoCode" class="form-control" placeholder="Enter code">
+                </div>
+
+                <!-- Search Button -->
+                <div class="col-12 col-md-3 mb-3">
+                  <label>&nbsp;</label>
+                    <button type="button" class="btn btn-success w-100" onclick="window.location.href='bookNow/booking.html'">Search</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Amenities Section -->
+            <div class="card mb-4">
+              <div class="card-header text-white">
+                <h6 class="mb-0">Amenities</h6>
+              </div>
+              <div class="card-body">
+                <ul class="row list-unstyled">
+                  <li class="col-6 col-md-4 mb-2"><i class="fas fa-swimming-pool text-primary mr-2"></i>Swimming Pool</li>
+                  <li class="col-6 col-md-4 mb-2"><i class="fas fa-wifi text-primary mr-2"></i>Free Wi-Fi</li>
+                  <li class="col-6 col-md-4 mb-2"><i class="fas fa-concierge-bell text-primary mr-2"></i>24/7 Front Desk</li>
+                  <li class="col-6 col-md-4 mb-2"><i class="fas fa-utensils text-primary mr-2"></i>Restaurant</li>
+                  <li class="col-6 col-md-4 mb-2"><i class="fas fa-car text-primary mr-2"></i>Free Parking</li>
+                  <li class="col-6 col-md-4 mb-2"><i class="fas fa-spa text-primary mr-2"></i>Spa Services</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Address and Contact Info -->
+            <div class="card">
+              <div class="card-header">Address & Contact</div>
+              <div class="card-body">
+                <div class="row">
+                  <!-- Contact Info (Left Side) -->
+                  <div class="col-md-6 mb-3 mb-md-0">
+                    <p><strong>Resort Name:</strong> Pixel Shore Resort</p>
+                    <p><strong>Address:</strong> Brgy. Dulong Bayan, San Mateo, Rizal, Philippines</p>
+                    <p><strong>Email:</strong> 
+                      <a href="mailto:info@pixelshoreresort.com">info@pixelshoreresort.com</a>
+                    </p>
+                    <p><strong>Phone:</strong> +63 912 345 6789</p>
+                  </div>
+
+                  <!-- Google Map (Right Side) -->
+                  <div class="col-md-6">
+                    <div class="map-responsive">
+                      <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15446.13986939302!2d121.11419675913902!3d14.69454039705952!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3397b9aa640d2f89%3A0x94b30b62566334b4!2sSan%20Mateo%2C%20Rizal!5e0!3m2!1sen!2sph!4v1699794200992!5m2!1sen!2sph"
+                        width="100%" 
+                        height="250" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                      </iframe>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Check-in and Check-out Policies -->
+            <div class="card mb-4">
+              <div class="card-header text-white">
+                <h6 class="mb-0">Check-in & Check-out Policy</h6>
+              </div>
+              <div class="card-body">
+                <ul>
+                  <li><strong>Check-in Time:</strong> 2:00 PM</li>
+                  <li><strong>Check-out Time:</strong> 12:00 Noon</li>
+                  <li>Early check-in is subject to availability and may incur extra charges.</li>
+                  <li>Valid ID is required upon check-in.</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Property and Cancellation Policies -->
+            <div class="card mb-4">
+              <div class="card-header text-dark">
+                <h6 class="mb-0">Property & Cancellation Policy</h6>
+              </div>
+              <div class="card-body">
+                <ul>
+                  <li>No smoking inside the rooms.</li>
+                  <li>Pets are not allowed unless specified.</li>
+                  <li>Guests are liable for any damages caused during their stay.</li>
+                  <li><strong>Free cancellation:</strong> Up to 48 hours before check-in.</li>
+                  <li><strong>Late cancellation:</strong> 50% charge of total booking.</li>
+                  <li><strong>No-show:</strong> Full amount will be charged.</li>
+                </ul>
+              </div>
+            </div>
+
+          </div> 
+        </div> 
+      </div> 
+    </div> 
+
+    <!-- FAQ Section -->
+    <section class="py-5 bg-light">
+      <div class="container">
+        <h2 class="section-title text-center mb-5">Frequently Asked Questions</h2>
+
+        <div class="accordion" id="faqAccordion">
+          <!-- FAQ 1 -->
+           <div class="card mb-3">
+            <div class="card-header" id="headingOne">
+              <h5 class="mb-0">
+                <button
+                  class="btn btn-link collapsed"
+                  type="button"
+                  data-toggle="collapse"
+                  data-target="#collapseOne"
+                >
+                  How do I make a reservation?
+                </button>
+              </h5>
+            </div>
+            <div
+              id="collapseOne"
+              class="collapse"
+              data-parent="#faqAccordion"
+            >
+              <div class="card-body">
+                Reservations can be made easily through our official website, mobile app, or by contacting our reservations team directly via phone or email. 
+                Simply choose your desired dates, room type, and payment method to complete the booking process.
+            </div>
+          </div>
+
+          <!-- FAQ 2 -->
+          <div class="card mb-3">
+            <div class="card-header" id="headingTwo">
+              <h5 class="mb-0">
+                <button
+                  class="btn btn-link collapsed"
+                  type="button"
+                  data-toggle="collapse"
+                  data-target="#collapseTwo"
+                >
+                  What payment methods do you accept?
+                </button>
+              </h5>
+            </div>
+            <div id="collapseTwo" 
+            class="collapse" 
+            data-parent="#faqAccordion">
+              <div class="card-body">
+               We accept major credit and debit cards, bank transfers, GCash, and cash payments at the front desk. 
+               For online bookings, you may securely pay through our trusted payment gateway.
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 3 -->
+          <div class="card mb-3">
+            <div class="card-header" id="headingThree">
+              <h5 class="mb-0">
+                <button
+                  class="btn btn-link collapsed"
+                  type="button"
+                  data-toggle="collapse"
+                  data-target="#collapseThree"
+                >
+                  Can I cancel or modify my reservation?
+                </button>
+              </h5>
+            </div>
+            <div id="collapseThree" class="collapse" data-parent="#faqAccordion">
+              <div class="card-body">
+               Yes, you can modify or cancel your reservation before your scheduled arrival. However, this must be done within the allowed cancellation period stated in your booking confirmation.
+                Please note that cancellations made after the deadline may incur charges.
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 4 -->
+          <div class="card mb-3">
+            <div class="card-header" id="headingFour">
+              <h5 class="mb-0">
+                <button
+                  class="btn btn-link collapsed"
+                  type="button"
+                  data-toggle="collapse"
+                  data-target="#collapseFour"
+                >
+                  Do I need to pay a deposit?
+                </button>
+              </h5>
+            </div>
+            <div id="collapseFour" class="collapse" data-parent="#faqAccordion">
+              <div class="card-body">
+                Yes, a deposit or down payment may be required to secure your booking, especially during peak seasons. 
+                This ensures that your reservation is confirmed and your chosen room is held exclusively for you.
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 5 -->
+          <div class="card mb-3">
+            <div class="card-header" id="headingFive">
+              <h5 class="mb-0">
+                <button
+                  class="btn btn-link collapsed"
+                  type="button"
+                  data-toggle="collapse"
+                  data-target="#collapseFive"
+                >
+                  Do you allow pets?
+                </button>
+              </h5>
+            </div>
+            <div id="collapseFive" class="collapse" data-parent="#faqAccordion">
+              <div class="card-body">
+             Yes, we are a pet-friendly hotel! Small and well-behaved pets are welcome in designated areas and selected rooms. 
+             Please inform us in advance if you’re bringing a pet so we can make the necessary arrangements and discuss any additional cleaning fees or guidelines.
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 6 -->
+          <div class="card mb-3">
+            <div class="card-header" id="headingSix">
+              <h5 class="mb-0">
+                <button
+                  class="btn btn-link collapsed"
+                  type="button"
+                  data-toggle="collapse"
+                  data-target="#collapseSix"
+                >
+                  What do I need to present at check-in?
+                </button>
+              </h5>
+            </div>
+            <div id="collapseSix" class="collapse" data-parent="#faqAccordion">
+              <div class="card-body">
+             <p> Upon check-in, guests are required to present a valid government-issued ID (such as a passport, driver’s license, or national ID) for verification. 
+             The booking confirmation or receipt should also be shown, either printed or on your mobile device. </p>
+                
+            <p>If the reservation was made under a different name, please provide an authorization letter and a copy of the ID of the person who made the booking. 
+            For guests who made a down payment, we may also ask for proof of payment to confirm your reservation.</p>
+              </div>
+            </div>
+          </div>
+
+
+           <!-- FAQ 7 -->
+          <div class="card mb-3">
+            <div class="card-header" id="headingSeven">
+              <h5 class="mb-0">
+                <button
+                  class="btn btn-link collapsed"
+                  type="button"
+                  data-toggle="collapse"
+                  data-target="#collapseSeven"
+                >
+                  Where is your hotel located?
+                </button>
+              </h5>
+            </div>
+            <div id="collapseSeven" class="collapse" data-parent="#faqAccordion">
+              <div class="card-body">
+             Our hotel is located at Brgy Hinda Nour,
+              San Mateo, Rizal 1850
+              </div>
+            </div>
+          </div>
+
+         <!-- FAQ 8 -->
+          <div class="card mb-3">
+            <div class="card-header" id="headingEight">
+              <h5 class="mb-0">
+                <button
+                  class="btn btn-link collapsed"
+                  type="button"
+                  data-toggle="collapse"
+                  data-target="#collapseEight"
+                >
+                  What are your check-in and check-out times?
+                </button>
+              </h5>
+            </div>
+            <div id="collapseEight" class="collapse" data-parent="#faqAccordion">
+              <div class="card-body">
+             Standard check-in time is 2:00 PM, while check-out is at 12:00 NN. Early check-in or late check-out 
+              requests may be accommodated depending on room availability.
+              Additional fees may apply for late check-outs.
+              </div>
+            </div>
+          </div>
+
+
+        <!-- FAQ 9 -->
+          <div class="card mb-3">
+            <div class="card-header" id="headingTen">
+              <h5 class="mb-0">
+                <button
+                  class="btn btn-link collapsed"
+                  type="button"
+                  data-toggle="collapse"
+                  data-target="#collapseNine"
+                >
+                  Do you allow walk-in guests?
+                </button>
+              </h5>
+            </div>
+            <div id="collapseNine" class="collapse" data-parent="#faqAccordion">
+              <div class="card-body">
+             Yes, we accept walk-in guests depending on room availability. However, we highly recommend booking in advance through our website, app, 
+             or phone to guarantee your preferred room type and avoid inconvenience during peak seasons.
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 10 -->
+          <div class="card mb-3">
+            <div class="card-header" id="headingTen">
+              <h5 class="mb-0">
+                <button
+                  class="btn btn-link collapsed"
+                  type="button"
+                  data-toggle="collapse"
+                  data-target="#collapseTen"
+                >
+                  Is parking available at the hotel?
+                </button>
+              </h5>
+            </div>
+            <div id="collapseTen" class="collapse" data-parent="#faqAccordion">
+              <div class="card-body">
+             Yes, we offer secure parking for our guests. 
+             Parking is free of charge and monitored 24/7 for your safety and convenience.
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 11 -->
+          <div class="card mb-3">
+            <div class="card-header" id="headingEleven">
+              <h5 class="mb-0">
+                <button
+                  class="btn btn-link collapsed"
+                  type="button"
+                  data-toggle="collapse"
+                  data-target="#collapseEleven"
+                >
+                What types of rooms do you offer?
+                </button>
+              </h5>
+            </div>
+            <div id="collapseEleven" class="collapse" data-parent="#faqAccordion">
+              <div class="card-body">
+             We offer a variety of room types, including Standard Rooms, Deluxe Rooms, Family Suites, and Executive Suites.
+              Each room is designed for comfort, equipped with cozy beds, modern furnishings, and essential amenities to make your stay pleasant.
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 12 -->
+          <div class="card mb-3">
+            <div class="card-header" id="headingTwelve">
+              <h5 class="mb-0">
+                <button
+                  class="btn btn-link collapsed"
+                  type="button"
+                  data-toggle="collapse"
+                  data-target="#collapseTwelve"
+                >
+                   Are your rooms air-conditioned?
+                </button>
+              </h5>
+            </div>
+            <div id="collapseTwelve" class="collapse" data-parent="#faqAccordion">
+              <div class="card-body">
+             Yes, all our rooms are fully air-conditioned and come with comfortable bedding, 
+             a flat-screen TV, private bathroom, and other essentials for a relaxing stay.
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 13 -->
+          <div class="card mb-3">
+            <div class="card-header" id="headingThirteen">
+              <h5 class="mb-0">
+                <button
+                  class="btn btn-link collapsed"
+                  type="button"
+                  data-toggle="collapse"
+                  data-target="#collapseThirteen"
+                >
+                  Do rooms include free Wi-Fi?
+                </button>
+              </h5>
+            </div>
+            <div id="collapseThirteen" class="collapse" data-parent="#faqAccordion">
+              <div class="card-body">
+             Absolutely! All guests can enjoy complimentary high-speed Wi-Fi access throughout the hotel premises,
+              including rooms, the lobby, and dining areas.
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 14 -->
+          <div class="card mb-3">
+            <div class="card-header" id="headingFourteen">
+              <h5 class="mb-0">
+                <button
+                  class="btn btn-link collapsed"
+                  type="button"
+                  data-toggle="collapse"
+                  data-target="#collapseFourteen"
+                >
+                Do you have conference or event facilities?
+                </button>
+              </h5>
+            </div>
+            <div id="collapseFourteen" class="collapse" data-parent="#faqAccordion">
+              <div class="card-body">
+             Yes, our hotel features meeting rooms and function halls that can accommodate corporate events, 
+             seminars, parties, and other gatherings. We also provide catering and audio-visual equipment upon request.
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 15 -->
+          <div class="card mb-3">
+            <div class="card-header" id="headingFifteen">
+              <h5 class="mb-0">
+                <button
+                  class="btn btn-link collapsed"
+                  type="button"
+                  data-toggle="collapse"
+                  data-target="#collapseFifteen"
+                >
+                  Does the hotel have a restaurant?
+                </button>
+              </h5>
+            </div>
+            <div id="collapseFifteen" class="collapse" data-parent="#faqAccordion">
+              <div class="card-body">
+            Yes, we have an on-site restaurant offering a variety of local and international dishes.
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 16 -->
+          <div class="card mb-3">
+            <div class="card-header" id="headingSixteen">
+              <h5 class="mb-0">
+                <button
+                  class="btn btn-link collapsed"
+                  type="button"
+                  data-toggle="collapse"
+                  data-target="#collapseSixteen"
+                >
+                Is there a swimming pool or fitness center?
+                </button>
+              </h5>
+            </div>
+            <div id="collapseSixteen" class="collapse" data-parent="#faqAccordion">
+              <div class="card-body">
+           Yes, guests can enjoy our outdoor swimming pool, fitness gym, and spa facilities during their stay.
+            These amenities are available daily at designated hours for registered guests.
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 17 -->
+          <div class="card mb-3">
+            <div class="card-header" id="headingSeventeen">
+              <h5 class="mb-0">
+                <button
+                  class="btn btn-link collapsed"
+                  type="button"
+                  data-toggle="collapse"
+                  data-target="#collapseSeventeen"
+                >
+                How can I contact customer support?
+                </button>
+              </h5>
+            </div>
+            <div id="collapseSeventeen" class="collapse" data-parent="#faqAccordion">
+              <div class="card-body">
+            You can reach our customer service team through multiple channels: by phone at 63-3556-0182, via email at inquiry@pixelshore.ph , or through live chat on our website or mobile app.
+             Our support team is available [insert hours] to assist you with any inquiries.
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 18 -->
+          <div class="card mb-3">
+            <div class="card-header" id="headingEighteen">
+              <h5 class="mb-0">
+                <button
+                  class="btn btn-link collapsed"
+                  type="button"
+                  data-toggle="collapse"
+                  data-target="#collapseEighteen"
+                >
+                What should I do if I have issues with my online booking?
+                </button>
+              </h5>
+            </div>
+            <div id="collapseEighteen" class="collapse" data-parent="#faqAccordion">
+              <div class="card-body">
+            If you encounter problems during online booking or payment, please contact our Reservation Department immediately.
+             We’ll help verify your booking and resolve any issues to ensure a smooth experience.
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="custom-footer">
+      <div class="footer-container">
+        <div class="footer-left">
+          <img src="footer final(_).png" alt="Pixel Shore Logo" class="footer-logo" />
+          <address>
+            Brgy. Dulong Bayan,<br />
+            San Mateo, Rizal 1850<br />
+            63-3556-0182 · 63-8970-6172<br />
+            <a href="mailto:inquiry@pixelshore.ph">inquiry@pixelshore.ph</a>
+          </address>
+        </div>
+
+        <div class="footer-right">
+          <h5>Social Media</h5>
+          <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-tiktok"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom text-center">
+        <p>&copy; 2025 Pixel Shore. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script
+      src="https://code.jquery.com/jquery-3.3.1.slim.min.js"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/popper.js@1.14.6/dist/umd/popper.min.js"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@4.2.1/dist/js/bootstrap.min.js"
+      crossorigin="anonymous"
+    ></script>
+  </body>
+</html>

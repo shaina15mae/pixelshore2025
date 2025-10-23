@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recreation</title>
+
+    <!-- Bootstrap CSS -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@4.2.1/dist/css/bootstrap.min.css"
+      integrity="sha384-GJzZqFGwb1QTTN6wy59ffF1BuGJpLSa9DkKMp0DgiMDm4iYMj70gZWKYbI706tWS"
+      crossorigin="anonymous"
+    />
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+    <link rel="stylesheet" href="recre.css">
+</head>
+<body>
+    <!-- Top Bar -->
+      <div class="top-bar d-flex justify-content-end align-items-center px-4 py-1">
+        <a href="login.html" class="d-flex align-items-center text-white text-decoration-none">
+          <i class="fas fa-user mr-2"></i>
+          <span>Login</span>
+        </a>
+      </div>
+
+    <!-- Navbar -->
+      <nav class="navbar navbar-expand-md navbar-dark p-2">
+        <!-- Logo -->
+        <a class="navbar-brand" href="pixelShore.html">
+          <img src="Logo.png" alt="Pixel Shore" class="logo-img" />
+        </a>
+
+        <!-- Toggler (hamburger) for mobile -->
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-toggle="collapse"
+          data-target="#main-navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="main-navigation">
+          <ul class="navbar-nav text-left">
+            <li class="nav-item dropdown mx-2">
+              <a
+                class="nav-link custom-caret"
+                href="#"
+                id="navbarDropdown"
+                role="button"
+                data-toggle="dropdown"
+                aria-haspopup="true"
+                aria-expanded="false"
+              >
+              <span class="underline-target">Space and Recreations</span> 
+                <span class="dropdown-arrow">▾</span>
+              </a>
+              <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                <a class="dropdown-item" href="rooms.html">Accommodations</a>
+                <a class="dropdown-item" href="recre.html">Recreations</a>
+              </div>
+            </li>
+
+            <li class="nav-item dropdown mx-2">
+              <a
+                class="nav-link custom-caret"
+                href="#"
+                id="navbarDropdown"
+                role="button"
+                data-toggle="dropdown"
+                aria-haspopup="true"
+                aria-expanded="false"
+              >
+                <span class="underline-target">Dine<span>
+                <span class="dropdown-arrow">▾</span>
+              </a>
+              <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                <a class="dropdown-item" href="restau.html">Familya Restaurant</a>
+                <a class="dropdown-item" href="sportsbar.html">Dianna Sports Bar</a>
+                <a class="dropdown-item" href="cafe.html">Cafe Nievas</a>
+              </div>
+            </li>
+      
+            <li class="nav-item my-2 mx-4">
+              <a class="nav-link" href="celeb.html"><span class="underline-target">Celebrate</span></a>
+            </li>
+            <li class="nav-item my-2 mx-4">
+              <a class="nav-link" href="faqs.html"><span class="underline-target">FAQs</span></a>
+            </li>
+          </ul>
+
+          <!-- Book Now Button -->
+          <div class="text-center mt-3 mt-md-0">
+              <button
+                  type="button"
+                  class="btn btn-primary"
+                  data-toggle="modal"
+                  data-target=".bd-example-modal-xl"
+              >
+                  Book Now!
+              </button>
+          </div>
+      </nav>
+
+
+<!-- Modal Display -->
+    <div
+      class="modal fade bd-example-modal-xl"
+      tabindex="-1"
+      role="dialog"
+      aria-labelledby="myExtraLargeModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="myExtraLargeModalLabel">Pixel Shore Reservation</h5>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+
+          <div class="modal-body">
+            <!-- Booking Form -->
+            <div class="bg-light p-3 rounded shadow mb-4">
+              <div class="form-row align-items-end text-center">
+
+                <!-- Check-in -->
+                <div class="col-12 col-md-2 mb-3 text-left">
+                  <label for="checkIn">Check-in</label>
+                  <input type="date" class="form-control" id="checkIn" name="checkIn" required>
+                </div>
+
+                <!-- Check-out -->
+                <div class="col-12 col-md-2 mb-3 text-left">
+                  <label for="checkOut">Check-out</label>
+                  <input type="date" class="form-control" id="checkOut" name="checkOut" required>
+                </div>
+
+                <!-- Guests -->
+                <div class="col-12 col-md-2 mb-3 text-left">
+                  <label for="guests">Guests</label>
+                  <input type="number" id="guests" class="form-control" placeholder="1" min="1" max="20">
+                </div>
+
+                <!-- Promo Code -->
+                <div class="col-12 col-md-3 mb-3 text-left">
+                  <label for="promoCode">Promo Code</label>
+                  <input type="text" id="promoCode" class="form-control" placeholder="Enter code">
+                </div>
+
+                <!-- Search Button -->
+                <div class="col-12 col-md-3 mb-3">
+                  <label>&nbsp;</label>
+                    <button type="button" class="btn btn-success w-100" onclick="window.location.href='bookNow/booking.html'">Search</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Amenities Section -->
+            <div class="card mb-4">
+              <div class="card-header text-white">
+                <h6 class="mb-0">Amenities</h6>
+              </div>
+              <div class="card-body">
+                <ul class="row list-unstyled">
+                  <li class="col-6 col-md-4 mb-2"><i class="fas fa-swimming-pool text-primary mr-2"></i>Swimming Pool</li>
+                  <li class="col-6 col-md-4 mb-2"><i class="fas fa-wifi text-primary mr-2"></i>Free Wi-Fi</li>
+                  <li class="col-6 col-md-4 mb-2"><i class="fas fa-concierge-bell text-primary mr-2"></i>24/7 Front Desk</li>
+                  <li class="col-6 col-md-4 mb-2"><i class="fas fa-utensils text-primary mr-2"></i>Restaurant</li>
+                  <li class="col-6 col-md-4 mb-2"><i class="fas fa-car text-primary mr-2"></i>Free Parking</li>
+                  <li class="col-6 col-md-4 mb-2"><i class="fas fa-spa text-primary mr-2"></i>Spa Services</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Address and Contact Info -->
+            <div class="card">
+              <div class="card-header">Address & Contact</div>
+              <div class="card-body">
+                <div class="row">
+                  <!-- Contact Info (Left Side) -->
+                  <div class="col-md-6 mb-3 mb-md-0">
+                    <p><strong>Resort Name:</strong> Pixel Shore Resort</p>
+                    <p><strong>Address:</strong> Brgy. Dulong Bayan, San Mateo, Rizal, Philippines</p>
+                    <p><strong>Email:</strong> 
+                      <a href="mailto:info@pixelshoreresort.com">info@pixelshoreresort.com</a>
+                    </p>
+                    <p><strong>Phone:</strong> +63 912 345 6789</p>
+                  </div>
+
+                  <!-- Google Map (Right Side) -->
+                  <div class="col-md-6">
+                    <div class="map-responsive">
+                      <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15446.13986939302!2d121.11419675913902!3d14.69454039705952!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3397b9aa640d2f89%3A0x94b30b62566334b4!2sSan%20Mateo%2C%20Rizal!5e0!3m2!1sen!2sph!4v1699794200992!5m2!1sen!2sph"
+                        width="100%" 
+                        height="250" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                      </iframe>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Check-in and Check-out Policies -->
+            <div class="card mb-4">
+              <div class="card-header text-white">
+                <h6 class="mb-0">Check-in & Check-out Policy</h6>
+              </div>
+              <div class="card-body">
+                <ul>
+                  <li><strong>Check-in Time:</strong> 2:00 PM</li>
+                  <li><strong>Check-out Time:</strong> 12:00 Noon</li>
+                  <li>Early check-in is subject to availability and may incur extra charges.</li>
+                  <li>Valid ID is required upon check-in.</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Property and Cancellation Policies -->
+            <div class="card mb-4">
+              <div class="card-header text-dark">
+                <h6 class="mb-0">Property & Cancellation Policy</h6>
+              </div>
+              <div class="card-body">
+                <ul>
+                  <li>No smoking inside the rooms.</li>
+                  <li>Pets are not allowed unless specified.</li>
+                  <li>Guests are liable for any damages caused during their stay.</li>
+                  <li><strong>Free cancellation:</strong> Up to 48 hours before check-in.</li>
+                  <li><strong>Late cancellation:</strong> 50% charge of total booking.</li>
+                  <li><strong>No-show:</strong> Full amount will be charged.</li>
+                </ul>
+              </div>
+            </div>
+
+          </div>
+        </div> 
+      </div> 
+    </div> 
+
+    <!-- Section Title -->
+    <section class="activity-section text-center">
+        <div class="container">
+        <h2 class="mb-5">Recreational Activities</h2>
+        <div class="row">
+
+            <!-- Pool -->
+            <div class="col-md-6 col-lg-4 mb-4">
+            <div class="card activity-card">
+                <img src="swmgpool.jpg" alt="Swimming Pool" class="activity-img" />
+                <div class="card-body">
+                <h5 class="activity-title">Swimming Pools</h5>
+                <p class="activity-desc">
+                    Relax and unwind in our crystal-clear pools perfect for families, adults, and kids. Poolside service available.
+                </p>
+                </div>
+            </div>
+            </div>
+
+            <!-- Billiards -->
+            <div class="col-md-6 col-lg-4 mb-4">
+            <div class="card activity-card">
+                <img src="billiards.jpg" alt="Billiards Area" class="activity-img" />
+                <div class="card-body">
+                <h5 class="activity-title">Billiards Lounge</h5>
+                <p class="activity-desc">
+                    Challenge friends and family in our billiards area equipped with modern tables and cozy ambiance.
+                </p>
+                </div>
+            </div>
+            </div>
+
+            <!-- Bar -->
+            <div class="col-md-6 col-lg-4 mb-4">
+            <div class="card activity-card">
+                <img src="bar.jpg" alt="Bar" class="activity-img" />
+                <div class="card-body">
+                <h5 class="activity-title">Beach Bar</h5>
+                <p class="activity-desc">
+                    Sip on signature cocktails or fresh juices at our beachfront bar with live music and sea breeze vibes.
+                </p>
+                </div>
+            </div>
+            </div>
+
+            <!-- Playground -->
+            <div class="col-md-6 col-lg-4 mb-4">
+            <div class="card activity-card">
+                <img src="playground.jpg" alt="Playground" class="activity-img" />
+                <div class="card-body">
+                <h5 class="activity-title">Children’s Playground</h5>
+                <p class="activity-desc">
+                    Let your kids enjoy our fun and safe outdoor playground with swings, slides, and creative games.
+                </p>
+                </div>
+            </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4 mb-4">
+            <div class="card activity-card">
+                <img src="arcades.jpg" alt="Arcade" class="activity-img" />
+                <div class="card-body">
+                <h5 class="activity-title">Arcade</h5>
+                <p class="activity-desc">
+                     Enjoy retro and modern arcade games for all ages—tickets, prizes, and high scores await!
+                </p>
+                </div>
+            </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4 mb-4">
+            <div class="card activity-card">
+                <img src="karaoke.jpg" alt="Karaoke" class="activity-img" />
+                <div class="card-body">
+                <h5 class="activity-title">Karaoke</h5>
+                <p class="activity-desc">
+                    Sing your heart out with friends in our private karaoke lounges with updated song selections and snacks.
+                </p>
+                </div>
+            </div>
+            </div>
+  
+        </div>
+        </div>
+    </section>
+
+      <!-- Bootstrap JS + Dependencies -->
+    <script
+      src="https://code.jquery.com/jquery-3.3.1.slim.min.js"
+      integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/popper.js@1.14.6/dist/umd/popper.min.js"
+      integrity="sha384-wHAiFfRlMFy6i5SRaxvfOCifBUQy1xHdJ/yoi7FRNXMRBu5WHdZYu1hA6ZOblgut"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@4.2.1/dist/js/bootstrap.min.js"
+      integrity="sha384-B0UglyR+jN6CkvvICOB2joaf5I4l3gm9GU6Hc1og6Ls7i6U/mkkaduKaBhlAXv9k"
+      crossorigin="anonymous"
+    ></script>
+
+</body>
+
+    <!-- footer -->
+    <footer class="custom-footer">
+      <div class="footer-container">
+        <!-- Logo and Address -->
+        <div class="footer-left">
+          <img src="footer.png" alt="Pixel Shore Logo" class="footer-logo" />
+          <address>
+            Brgy. Dulong Bayan,<br />
+            San Mateo, Rizal 1850<br />
+            63-3556-0182 · 63-8970-6172<br />
+            <a href="mailto:inquiry@pixelshore.ph">inquiry@pixelshore.ph</a>
+          </address>
+        </div>
+
+       <!-- Social Media -->
+        <div class="footer-right ml-md-5 ml-3">
+          <h5>Social Media</h5>
+          <div class="social-icons d-flex flex-column gap-2">
+            <a href="https://facebook.com/YourPage" target="_blank" aria-label="Facebook">
+              <i class="fab fa-facebook-f"></i> facebook.com/PixelShore
+            </a>
+            <a href="https://youtube.com/YourChannel" target="_blank" aria-label="YouTube">
+              <i class="fab fa-youtube"></i> youtube.com/PixelShore
+            </a>
+            <a href="https://instagram.com/YourProfile" target="_blank" aria-label="Instagram">
+              <i class="fab fa-instagram"></i> instagram.com/PxlShore
+            </a>
+            <a href="https://tiktok.com/@YourHandle" target="_blank" aria-label="TikTok">
+              <i class="fab fa-tiktok"></i> tiktok.com/@PixelShore
+            </a>
+          </div>
+        </div>
+
+    </footer>
+    <!-- All rights reserved -->
+      <div class="footer-bottom text-center">
+        <p>&copy; 2025 Pixel Shore. All rights reserved.</p>
+      </div>
+</html>
