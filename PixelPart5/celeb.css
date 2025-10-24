@@ -1,0 +1,505 @@
+.top-bar {
+  font-family: "Playfair Display", serif;
+  font-size: 0.9rem;
+  min-height: 20px;
+  background-color: rgb(94, 93, 93);
+}
+
+.top-bar a:hover {
+  text-decoration: underline;
+}
+
+.navbar {
+  background-color: #242424;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  padding: 0 1rem;
+}
+
+.navbar-toggler {
+  margin-right: 1.5rem;
+}
+
+.logo-img {
+  width: 175px;
+  height: auto;
+}
+
+/* Flex container for nav + button */
+#main-navigation {
+  justify-content: flex-end;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+@media (min-width: 768px) {
+  #main-navigation {
+    display: flex !important;
+  }
+}
+
+/* Nav list */
+.navbar-nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 0;
+}
+
+/* Base nav links */
+.navbar-brand,
+.nav-link {
+  position: relative;
+  color: white !important;
+  transition: color 0.3s ease;
+  line-height: 1.5;
+  display: block;
+  padding: 0.5rem 1rem;
+}
+
+/* Underline animation centered */
+.nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 2px;
+  background-color: #4958c8 !important;
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover::after,
+.nav-link:focus::after,
+.nav-item.active .nav-link::after {
+  width: 80%;
+}
+
+/* Font styling */
+.nav-link {
+  position: relative;
+  color: white !important;
+  transition: color 0.3s ease;
+  line-height: 1.5;
+  display: inline-block;
+  padding: 0.5rem 0;
+}
+.nav-link span {
+  position: relative;
+  padding: 0 1rem;
+  display: inline-block;
+}
+
+/* Dropdown menu style */
+.navbar .dropdown-menu {
+  background-color: #242424;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  margin-top: 0.3rem;
+}
+
+/* Dropdown items */
+.navbar .dropdown-item {
+  color: #fff;
+  padding: 0.5rem 1rem;
+  font-family: "Playfair Display", serif;
+  font-size: 16px;
+  transition: background 0.3s ease;
+}
+
+.navbar .dropdown-item:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+/* Dropdown caret */
+.navbar .custom-caret {
+  padding: 0.5rem 1rem;
+  display: inline-block;
+  position: relative;
+}
+
+.navbar .dropdown-arrow {
+  font-size: 0.65em;
+  margin-left: 6px;
+  color: #ccc;
+  position: relative;
+  top: 1px;
+  transition: color 0.3s ease;
+}
+
+.navbar .custom-caret:hover .dropdown-arrow {
+  color: #fff;
+}
+
+/* Show dropdown on hover */
+.nav-item.dropdown:hover > .dropdown-menu {
+  display: block;
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  transition: all 0.3s ease;
+}
+
+/* Optional: keep dropdown hidden initially */
+.dropdown-menu {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: all 0.3s ease;
+}
+
+/* Responsive tweaks */
+@media (max-width: 767.98px) {
+  #main-navigation {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .navbar-nav {
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+  }
+
+  .nav-item {
+    margin-left: 0;
+    margin-bottom: 0.5rem;
+    width: 100%;
+  }
+
+  /* Book Now button aligned left or full width */
+  #main-navigation > div.text-center {
+    width: 100%;
+    text-align: left;
+  }
+
+  #main-navigation > div.text-center .btn {
+    width: auto;
+  }
+
+  .nav-link:hover::after,
+  .nav-link:focus::after,
+  .nav-item.active .nav-link::after {
+    width: 100% !important;
+  }
+}
+
+.btn-primary {
+  background-color: #4958c8;
+  color: white;
+  border: none;
+  transition: background-color 0.3s ease, color 0.3s ease, border 0.3s ease;
+  box-shadow: 0 4px 8px rgba(73, 88, 200, 0.3);
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  background-color: #242424;
+  color: white;
+  border: 2px solid white;
+  box-shadow: none;
+  outline: none;
+}
+
+.logo-img {
+  width: 60px;
+  height: 40%;
+}
+
+body {
+  font-family: "Playfair Display", serif;
+  background-color: #f8f9fa;
+}
+
+.activity-section {
+  padding: 60px 0;
+}
+
+.activity-card {
+  border: none;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.activity-card:hover {
+  transform: scale(1.02);
+}
+
+.activity-img {
+  height: 250px;
+  object-fit: cover;
+  width: 100%;
+}
+
+.activity-title {
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.activity-desc {
+  color: #555;
+}
+
+.custom-footer {
+  background: white;
+  position: relative;
+  padding: 40px 20px 60px;
+  font-family: "Arial", sans-serif;
+  color: #333;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  color: #ccc;
+}
+
+.footer-left {
+  max-width: 400px;
+  padding-left: 150px;
+}
+
+.footer-logo {
+  height: 150px;
+  width: auto;
+  margin-bottom: 10px;
+}
+
+footer address {
+  font-style: normal;
+  line-height: 1.6;
+  color: #555;
+}
+
+footer address a {
+  color: #3b7a30;
+  text-decoration: none;
+}
+
+.footer-right {
+  margin-top: 50px;
+  max-width: 250px;
+  margin-right: 200px;
+}
+
+.footer-right h5 {
+  font-weight: 600;
+  margin-bottom: 15px;
+  color: #050505;
+}
+
+.social-icons a {
+  color: white;
+  background-color: #000;
+  border-radius: 20px;
+  padding: 8px 12px;
+  margin-bottom: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  transition: background-color 0.3s ease;
+  font-size: 14px;
+}
+
+.social-icons a:hover {
+  background-color: #2e5c23;
+  color: white;
+}
+
+.footer-bottom {
+  max-width: 100%;
+  text-align: center;
+  padding-top: 20px;
+  font-size: 0.9rem;
+  color: #ccc;
+  border-top: 1px solid #444;
+  margin-top: 20px;
+}
+
+@media (max-width: 768px) {
+  .footer-container {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .footer-left,
+  .footer-right {
+    max-width: 100%;
+    margin-bottom: 20px;
+    padding-left: 0;
+  }
+
+  .footer-right {
+    margin-right: 0;
+    margin-top: 20px;
+  }
+
+  .social-icons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+  }
+
+  .social-icons a {
+    margin-bottom: 0;
+    margin-right: 0;
+  }
+}
+
+/* Apply Playfair Display to entire modal */
+.modal-content,
+.modal-header,
+.modal-body,
+.modal-body label,
+.modal-body input,
+.modal-body button,
+.modal-body .card,
+.modal-body .card-header,
+.modal-body .card-body,
+.modal-body .card-body li,
+.modal-body .card-body p,
+.modal-body h6 {
+  font-family: "Playfair Display", serif;
+}
+
+/* Modal Header */
+.modal-header {
+  background-color: white;
+  color: #242424;
+  border-bottom: 1px solid #ddd;
+}
+
+/* Modal Content */
+.modal-content {
+  background-color: white;
+  color: #333;
+  border-radius: 8px;
+  border: none;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* Form Section */
+.modal-body .bg-light {
+  background-color: #f9f9f9 !important;
+  border: 1px solid #eee;
+  border-radius: 6px;
+  padding: 1.5rem;
+}
+
+/* Inputs */
+.modal-body input.form-control {
+  background-color: #fff;
+  border: 1px solid #ccc;
+  color: #333;
+  border-radius: 4px;
+  font-family: "Playfair Display", serif;
+}
+.modal-body input.form-control::placeholder {
+  color: #999;
+}
+
+/* Labels */
+.modal-body label {
+  font-weight: 500;
+  color: #555;
+}
+
+/* Buttons */
+.modal-body .btn-success {
+  background-color: #4958c8;
+  border: none;
+  color: white;
+  border-radius: 4px;
+  font-weight: 500;
+  transition: background-color 0.3s ease;
+  font-family: "Playfair Display", serif;
+}
+.modal-body .btn-success:hover {
+  background-color: #3a47a3;
+}
+
+/* Card (Section Container) */
+.modal-body .card {
+  background-color: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  margin-bottom: 1.5rem;
+}
+
+/* Card Header */
+.modal-body .card-header {
+  background-color: transparent;
+  border-bottom: 1px solid #eee;
+  padding: 1rem 1.25rem;
+  font-weight: 600;
+  color: #333;
+  font-size: 1rem;
+}
+
+/* Card Body */
+.modal-body .card-body {
+  padding: 1rem 1.25rem;
+}
+
+/* List Items & Text */
+.modal-body .card-body li,
+.modal-body .card-body p {
+  font-size: 0.95rem;
+  color: #555;
+  margin-bottom: 0.5rem;
+}
+
+/* Amenities List */
+.modal-body .amenities ul {
+  padding-left: 1rem;
+  margin-bottom: 0;
+}
+.modal-body .amenities li {
+  list-style: none;
+  margin-bottom: 0.5rem;
+}
+.modal-body .amenities i {
+  color: #4958c8;
+  margin-right: 8px;
+}
+
+/* Section Title Styling */
+.modal-body h6 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: #242424;
+}
+
+/* map */
+.map-responsive {
+  position: relative;
+  overflow: hidden;
+  padding-bottom: 56.25%;
+  height: 0;
+  border-radius: 6px;
+}
+
+.map-responsive iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
