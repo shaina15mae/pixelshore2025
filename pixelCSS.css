@@ -1,0 +1,794 @@
+html,
+body {
+  overflow-x: hidden;
+}
+
+.body-bg > * {
+  position: relative;
+  z-index: 2;
+}
+
+.top-bar {
+  font-family: "Playfair Display", serif;
+  font-size: 0.9rem;
+  min-height: 20px;
+  background-color: rgb(94, 93, 93);
+}
+
+.top-bar a:hover {
+  text-decoration: underline;
+}
+
+.navbar {
+  background-color: #242424;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  padding: 0 1rem;
+}
+
+.navbar-toggler {
+  margin-right: 1.5rem;
+}
+
+.logo-img {
+  width: 60px;
+  height: 40%;
+}
+
+/* Flex container for nav + button */
+#main-navigation {
+  justify-content: flex-end;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+@media (min-width: 768px) {
+  #main-navigation {
+    display: flex !important;
+  }
+}
+
+/* Nav list */
+.navbar-nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 0;
+}
+
+/* Base nav links */
+.navbar-brand,
+.nav-link {
+  position: relative;
+  color: white !important;
+  transition: color 0.3s ease;
+  line-height: 1.5;
+  display: block;
+  padding: 0.5rem 1rem;
+}
+
+/* Underline animation centered */
+.nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 2px;
+  background-color: #4958c8 !important;
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover::after,
+.nav-link:focus::after,
+.nav-item.active .nav-link::after {
+  width: 80%;
+}
+
+/* Font styling */
+.nav-link {
+  position: relative;
+  color: white !important;
+  transition: color 0.3s ease;
+  line-height: 1.5;
+  display: inline-block;
+  padding: 0.5rem 0;
+}
+.nav-link span {
+  position: relative;
+  padding: 0 1rem;
+  display: inline-block;
+}
+
+/* Dropdown menu style */
+.navbar .dropdown-menu {
+  background-color: #242424;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  margin-top: 0.3rem;
+}
+
+/* Dropdown items */
+.navbar .dropdown-item {
+  color: #fff;
+  padding: 0.5rem 1rem;
+  font-family: "Playfair Display", serif;
+  font-size: 16px;
+  transition: background 0.3s ease;
+}
+
+.navbar .dropdown-item:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+/* Dropdown caret */
+.navbar .custom-caret {
+  padding: 0.5rem 1rem;
+  display: inline-block;
+  position: relative;
+}
+
+.navbar .dropdown-arrow {
+  font-size: 0.65em;
+  margin-left: 6px;
+  color: #ccc;
+  position: relative;
+  top: 1px;
+  transition: color 0.3s ease;
+}
+
+.navbar .custom-caret:hover .dropdown-arrow {
+  color: #fff;
+}
+
+/* Show dropdown on hover */
+.nav-item.dropdown:hover > .dropdown-menu {
+  display: block;
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  transition: all 0.3s ease;
+}
+
+/* Optional: keep dropdown hidden initially */
+.dropdown-menu {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: all 0.3s ease;
+}
+
+/* Responsive tweaks */
+@media (max-width: 767.98px) {
+  #main-navigation {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .navbar-nav {
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+  }
+
+  .nav-item {
+    margin-left: 0;
+    margin-bottom: 0.5rem;
+    width: 100%;
+  }
+
+  /* Book Now button aligned left or full width */
+  #main-navigation > div.text-center {
+    width: 100%;
+    text-align: left;
+  }
+
+  #main-navigation > div.text-center .btn {
+    width: auto;
+  }
+
+  .nav-link:hover::after,
+  .nav-link:focus::after,
+  .nav-item.active .nav-link::after {
+    width: 100% !important;
+  }
+}
+
+.btn-primary {
+  background-color: #4958c8;
+  color: white;
+  border: none;
+  transition: background-color 0.3s ease, color 0.3s ease, border 0.3s ease;
+  box-shadow: 0 4px 8px rgba(73, 88, 200, 0.3);
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  background-color: #242424;
+  color: white;
+  border: 2px solid white;
+  box-shadow: none;
+  outline: none;
+}
+
+.body-bg {
+  background-image: url("bg.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  position: relative;
+  min-height: 100vh;
+}
+
+.body-bg::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.7);
+  z-index: 1;
+}
+
+.carousel-item,
+.carousel-inner {
+  height: 500px;
+}
+
+.carousel-inner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 576px) {
+  .carousel-inner img {
+    height: 250px;
+  }
+}
+
+#myCarousel {
+  position: relative;
+  z-index: 2;
+}
+
+.carousel-overlay-wrapper {
+  position: relative;
+}
+
+.gradient-below-carousel {
+  width: 100%;
+  height: 500px;
+  position: relative;
+  justify-content: flex-end;
+}
+
+.right-gradient-overlay {
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  background: linear-gradient(
+    to left,
+    rgba(255, 255, 255, 0.95),
+    transparent 70%
+  );
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding-right: 10%;
+}
+
+@media (max-width: 768px) {
+  .right-gradient-overlay {
+    width: 100%; /* Extend across full width */
+    background: linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.98),
+      rgba(255, 255, 255, 0.6)
+    );
+    /* Adjust direction */
+    position: relative;
+    padding: 1.5rem;
+  }
+
+  .overlay-content {
+    text-align: center;
+  }
+}
+
+.overlay-content {
+  text-align: center;
+  color: #000000;
+  will-change: opacity, transform;
+  overflow-x: hidden;
+}
+
+.overlay-content h2 {
+  font-size: 2rem;
+  font-weight: bold;
+  margin: 0;
+}
+
+.overlay-content p {
+  font-size: 1.2rem;
+  margin: 0;
+}
+
+.overlay-description p {
+  font-size: 1rem;
+  color: #000000;
+  max-width: 500px;
+  line-height: 1.6;
+}
+
+.small-form {
+  font-size: 0.85rem;
+  text-align: left;
+}
+
+.small-form .form-control {
+  font-size: 0.85rem;
+  padding: 0.375rem 0.5rem;
+  height: calc(1.5em + 0.75rem + 2px);
+}
+
+.small-form .btn {
+  font-size: 0.85rem;
+  padding: 0.375rem 0.75rem;
+  margin-top: 28px;
+}
+
+@media (max-width: 576px) {
+  .date-booking form {
+    flex-direction: column;
+  }
+  .date-booking .form-group {
+    margin-right: 0 !important;
+    width: 100%;
+  }
+  .date-booking button {
+    width: 100%;
+  }
+}
+
+/* What We Offer - Floating Box */
+.what-we-offer-section {
+  background-color: transparent;
+}
+
+.floating-box {
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.floating-box:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.2);
+}
+
+.section-title {
+  font-family: "Playfair Display", serif;
+  font-weight: 600;
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  color: #242424;
+}
+
+.what-we-offer-section ul {
+  padding-left: 20px;
+  margin-top: 1rem;
+}
+
+.what-we-offer-section li {
+  margin-bottom: 0.5rem;
+}
+/* waht we offer animation */
+.floating-box:nth-child(1) {
+  transition-delay: 0.1s;
+}
+.floating-box:nth-child(2) {
+  transition-delay: 0.3s;
+}
+.floating-box:nth-child(3) {
+  transition-delay: 0.5s;
+}
+
+/* Floating Contact Bubble Button */
+.contact-bubble-btn {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  background-color: #153057;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  font-size: 28px;
+  line-height: 1;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+  z-index: 999;
+  transition: background-color 0.3s ease;
+}
+
+.contact-bubble-btn:hover {
+  background-color: #1e4073;
+}
+
+.promos-section {
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.promos-section .video-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+/* Optional: Overlay to improve text readability */
+.promos-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.3); /* Dark overlay */
+  z-index: 0;
+}
+
+/* Keep promo content on top */
+.promos-section .container {
+  position: relative;
+  z-index: 2;
+}
+
+.promo-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border-radius: 8px;
+}
+
+.promo-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.promo-title {
+  font-weight: 600;
+  font-size: 1.25rem;
+  color: #333;
+}
+
+.promo-desc {
+  font-size: 0.95rem;
+  color: #555;
+}
+
+/* Footer Section */
+.custom-footer {
+  background: white;
+  position: relative;
+  padding: 40px 20px 60px;
+  font-family: "Arial", sans-serif;
+  color: #333;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  color: #ccc;
+}
+
+.footer-left {
+  max-width: 400px;
+  padding-left: 150px;
+}
+
+.footer-logo {
+  height: 150px;
+  width: auto;
+  margin-bottom: 10px;
+}
+
+footer address {
+  font-style: normal;
+  line-height: 1.6;
+  color: #555;
+}
+
+footer address a {
+  color: #3b7a30;
+  text-decoration: none;
+}
+
+.footer-right {
+  margin-top: 50px;
+  max-width: 250px;
+  margin-right: 200px;
+}
+
+.footer-right h5 {
+  font-weight: 600;
+  margin-bottom: 15px;
+  color: #050505;
+}
+
+.social-icons a {
+  color: white;
+  background-color: #000;
+  border-radius: 20px;
+  padding: 8px 12px;
+  margin-bottom: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  transition: background-color 0.3s ease;
+  font-size: 14px;
+}
+
+.social-icons a:hover {
+  background-color: #2e5c23;
+  color: white;
+}
+
+.footer-bottom {
+  max-width: 100%;
+  text-align: center;
+  padding-top: 20px;
+  font-size: 0.9rem;
+  color: #ccc;
+  border-top: 1px solid #444;
+  margin-top: 20px;
+}
+
+@media (max-width: 768px) {
+  .footer-container {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .footer-left,
+  .footer-right {
+    max-width: 100%;
+    margin-bottom: 20px;
+    padding-left: 0;
+  }
+
+  .footer-right {
+    margin-right: 0;
+    margin-top: 20px;
+  }
+
+  .social-icons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+  }
+
+  .social-icons a {
+    margin-bottom: 0;
+    margin-right: 0;
+  }
+}
+
+/* Fade-in animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* For Gradient */
+@keyframes fadeInRight {
+  from {
+    opacity: 0;
+    transform: translateX(60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Apply animation to gradient overlay */
+.right-gradient-overlay {
+  animation: fadeInRight 1.5s ease forwards;
+  animation-play-state: paused;
+  opacity: 0;
+}
+
+/* Animate the text content inside */
+.overlay-content {
+  animation: fadeInUp 2s ease forwards;
+  animation-delay: 0.3s;
+  animation-play-state: paused;
+  opacity: 0;
+}
+
+/* Initial hidden state */
+.fade-on-scroll {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 1.2s ease, transform 1.2s ease;
+}
+
+/* When element comes into view */
+.animate-fade-in {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+}
+
+/* Apply Playfair Display to entire modal */
+.modal-content,
+.modal-header,
+.modal-body,
+.modal-body label,
+.modal-body input,
+.modal-body button,
+.modal-body .card,
+.modal-body .card-header,
+.modal-body .card-body,
+.modal-body .card-body li,
+.modal-body .card-body p,
+.modal-body h6 {
+  font-family: "Playfair Display", serif;
+}
+
+/* Modal Header */
+.modal-header {
+  background-color: white;
+  color: #242424;
+  border-bottom: 1px solid #ddd;
+}
+
+/* Modal Content */
+.modal-content {
+  background-color: white;
+  color: #333;
+  border-radius: 8px;
+  border: none;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* Form Section */
+.modal-body .bg-light {
+  background-color: #f9f9f9 !important;
+  border: 1px solid #eee;
+  border-radius: 6px;
+  padding: 1.5rem;
+}
+
+/* Inputs */
+.modal-body input.form-control {
+  background-color: #fff;
+  border: 1px solid #ccc;
+  color: #333;
+  border-radius: 4px;
+  font-family: "Playfair Display", serif;
+}
+.modal-body input.form-control::placeholder {
+  color: #999;
+}
+
+/* Labels */
+.modal-body label {
+  font-weight: 500;
+  color: #555;
+}
+
+/* Buttons */
+.modal-body .btn-success {
+  background-color: #4958c8;
+  border: none;
+  color: white;
+  border-radius: 4px;
+  font-weight: 500;
+  transition: background-color 0.3s ease;
+  font-family: "Playfair Display", serif;
+}
+.modal-body .btn-success:hover {
+  background-color: #3a47a3;
+}
+
+/* Card (Section Container) */
+.modal-body .card {
+  background-color: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  margin-bottom: 1.5rem;
+}
+
+/* Card Header */
+.modal-body .card-header {
+  background-color: transparent;
+  border-bottom: 1px solid #eee;
+  padding: 1rem 1.25rem;
+  font-weight: 600;
+  color: #333;
+  font-size: 1rem;
+}
+
+/* Card Body */
+.modal-body .card-body {
+  padding: 1rem 1.25rem;
+}
+
+/* List Items & Text */
+.modal-body .card-body li,
+.modal-body .card-body p {
+  font-size: 0.95rem;
+  color: #555;
+  margin-bottom: 0.5rem;
+}
+
+/* Amenities List */
+.modal-body .amenities ul {
+  padding-left: 1rem;
+  margin-bottom: 0;
+}
+.modal-body .amenities li {
+  list-style: none;
+  margin-bottom: 0.5rem;
+}
+.modal-body .amenities i {
+  color: #4958c8;
+  margin-right: 8px;
+}
+
+/* Section Title Styling */
+.modal-body h6 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: #242424;
+}
+
+/* map */
+.map-responsive {
+  position: relative;
+  overflow: hidden;
+  padding-bottom: 56.25%;
+  height: 0;
+  border-radius: 6px;
+}
+
+.map-responsive iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
